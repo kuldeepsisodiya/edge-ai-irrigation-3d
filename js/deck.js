@@ -1,9 +1,9 @@
 // Interactive 3D deck: one WebGL canvas behind HTML slides. Each slide names a 3D shot from stage.js;
 // the camera flies into it, idles gently, and labels track 3D anchors live.
 import * as THREE from "three";
-import { makeRenderer, buildShot } from "./stage.js";
+import { makeRenderer, buildShot } from "./stage.js?v=4";
 import { Exploder } from "../lib/explode.js";
-import { buildSlides } from "./slides.js";
+import { buildSlides } from "./slides.js?v=4";
 
 const SW = 1920, SH = 1080, IN = 144;
 const stage = document.getElementById("stage"), canvas = document.getElementById("gl");
@@ -97,7 +97,7 @@ function go(n, instant = false) {
 function setExplodeBtn() { const b = document.getElementById("explodeBtn"); if (b) b.textContent = explodeTarget ? "Assemble" : "Explode"; }
 document.addEventListener("click", (e) => { if (e.target.id === "explodeBtn") toggleExplode(); });
 function toggleExplode() { if (!rec || !rec.ex) return; explodeTarget = explodeTarget ? 0 : 1; explodeStart = clock.getElapsedTime(); setExplodeBtn(); }
-const NODE_LABELS = { Lid: "IP65 lid", "LoRa SX1278": "LoRa SX1278 + antenna", ESP32: "ESP32 DevKit (TinyML)", "Li-ion 18650": "Li-ion 18650 → 3.3 V", "Enclosure (IP65)": "Weatherproof enclosure", "Soil sensor": "Capacitive soil sensor" };
+const NODE_LABELS = { Lid: "IP65 lid", "LoRa SX1278": "LoRa SX1278 + antenna", ESP32: "ESP32 DevKit", "Li-ion 18650": "Li-ion 18650 → 3.3 V", "Enclosure (IP65)": "Weatherproof enclosure", "Soil sensor": "Capacitive soil sensor" };
 const ORDER = ["Lid", "LoRa SX1278", "ESP32", "Li-ion 18650", "Enclosure (IP65)", "Soil sensor"];
 let nodeLabelEls = null;
 const _b = new THREE.Box3(), _c = new THREE.Vector3();

@@ -521,7 +521,7 @@ export function aiChip() {
   g.add(mesh(new THREE.BoxGeometry(40, 0.4, 40), std(0xffffff, 0.5, 0.2, { map: traces, emissive: 0xffffff, emissiveMap: glow, emissiveIntensity: 1.4 }), { y: -0.2 }));
   g.add(mesh(rbox(9, 1.0, 9, 0.2), MAT.chip(), { y: 0.5 }));
   g.add(mesh(rbox(6.5, 0.2, 6.5, 0.1), MAT.silver(), { y: 1.05 }));
-  g.add(mesh(new THREE.PlaneGeometry(5, 2.2), std(0xffffff, 0.3, 0.5, { map: chipTex("TinyML", "INT8 · on-device") , transparent: true }), { y: 1.16, rx: -Math.PI / 2, cast: false }));
+  g.add(mesh(new THREE.PlaneGeometry(5, 2.2), std(0xffffff, 0.3, 0.5, { map: chipTex("AI MODEL", "on the Pi · in progress") , transparent: true }), { y: 1.16, rx: -Math.PI / 2, cast: false }));
   // pins
   const pins = [];
   for (let i = 0; i < 16; i++) { const o = -3.75 + i * 0.5; pins.push([o, 0.1, 4.7], [o, 0.1, -4.7], [4.7, 0.1, o], [-4.7, 0.1, o]); }

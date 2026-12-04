@@ -56,6 +56,7 @@ table.tb { position: absolute; border-collapse: collapse; font-size: 24px; color
 .box { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; color: #fff; font-size: 23px; line-height: 1.2; padding: 0 12px; border-radius: 12px; border: 1.5px solid color-mix(in srgb, currentColor 65%, transparent); background: color-mix(in srgb, currentColor 16%, transparent); }
 .box > span { color: #fff; }
 .box.term { border-radius: 999px; }
+.box.dash { border-style: dashed; }
 .box.dec { border: none; background: none; }
 .box.dec::before { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: color-mix(in srgb, currentColor 30%, transparent); }
 .box.dec::after { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%, 0 50%, 1.5px 50%, 50% calc(100% - 2px), calc(100% - 2px) 50%, 50% 2px, 1.5px 50%); background: currentColor; opacity: .8; }
