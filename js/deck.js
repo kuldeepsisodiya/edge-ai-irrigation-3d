@@ -1,9 +1,9 @@
 // Interactive 3D deck: one WebGL canvas behind HTML slides. Each slide names a 3D shot from stage.js;
 // the camera flies into it, idles gently, and labels track 3D anchors live.
 import * as THREE from "three";
-import { makeRenderer, buildShot } from "./stage.js?v=7";
+import { makeRenderer, buildShot } from "./stage.js?v=8";
 import { Exploder } from "../lib/explode.js";
-import { buildSlides } from "./slides.js?v=7";
+import { buildSlides } from "./slides.js?v=8";
 
 const SW = 1920, SH = 1080, IN = 144;
 const stage = document.getElementById("stage"), canvas = document.getElementById("gl");
