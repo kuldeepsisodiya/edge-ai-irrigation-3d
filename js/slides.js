@@ -1,7 +1,7 @@
 // Slide content for the web deck. Positions are in inches on a 13.333 × 7.5 in slide (144 px per inch
 // on the 1920 × 1080 stage), matching pptx/build_pptx.js so both decks share one layout.
 // All text is plain HTML: edit it here, or press E in the browser to edit on screen.
-import { ICONS } from "./icons.js?v=4";
+import { ICONS } from "./icons.js?v=7";
 
 const I = 144;
 let D = 0; // stagger counter for the rise-in animation
@@ -39,9 +39,9 @@ const HEX = { G: "#34d399", W: "#38bdf8", A: "#f59e0b", R: "#f87171", P: "#7aa7f
 // pins (chips tracking 3D anchors), leaders (lines from a fixed point to a 3D anchor), html, notes.
 export function buildSlides() {
   const S = [];
-  // Original slides 11 (node enclosure), 13 (AI model), 15 (LoRa), 16 (Security), 17 (Virtualization) removed on request.
+  // Original slides 8 (flowchart), 11 (node enclosure), 13 (AI model), 15 (LoRa), 16 (Security), 17 (Virtualization) removed on request.
   // Their content stays below; drop a number from DROP to bring a slide back.
-  const DROP = new Set([11, 13, 15, 16, 17]);
+  const DROP = new Set([8, 11, 13, 15, 16, 17]);
   let NUM = 0;
   const add = (o, fn) => { NUM++; if (DROP.has(NUM)) return; D = 0; ARW = []; o.html = fn(); S.push(o); };
 
@@ -61,7 +61,7 @@ export function buildSlides() {
   // 2. PROBLEM: the core question
   add({ shot: "zones", scrim: "left", kicker: "Problem statement",
     pins: [["z1", "ZONE 1 · DRY", A], ["z2", "ZONE 2 · MODERATE", G], ["z3", "ZONE 3 · WET", Wt], ["z4", "ZONE 4 · DRY", A]],
-    notes: "This is the question the whole project answers: which zone needs water, and how do we water only that zone? The render shows one field in four zones with different moisture. We break the problem into three questions: how we measure each zone (sensors and components), how readings reach the controller (LoRa to the Raspberry Pi), and how we decide when to water (the Pi's pipeline and flowchart)." }, () => {
+    notes: "This is the question the whole project answers: which zone needs water, and how do we water only that zone? The render shows one field in four zones with different moisture. We break the problem into three questions: how we measure each zone (sensors and components), how readings reach the controller (LoRa to the Raspberry Pi), and how we decide when to water (what happens on the Pi)." }, () => {
     const qs = [["FaGaugeHigh", "Q1", "How do we measure each zone?", "One ESP32 node with a capacitive soil-moisture sensor in each of the four zones.", G],
       ["FaTowerBroadcast", "Q2", "How do we get those readings to the controller?", "Each node sends its readings over LoRa (433 MHz) to one Raspberry Pi 4.", Wt],
       ["FaCodeBranch", "Q3", "How do we decide when to water?", "The Pi checks each zone against its target and the safety rules, then opens only that zone's valve.", P]];
@@ -124,10 +124,10 @@ export function buildSlides() {
       desc.map((d, i) => { const x = 0.6 + i * 3.08; return glass(x, 5.65, 2.95, 1.2) + tx(`<div class="h" style="font-size:28px">${d[0]}</div>${d[1]}`, x + 0.2, 5.77, 2.6, 1.0, "t", "font-size:25px;"); }).join("");
   });
 
-  // 7. PI PIPELINE (from Saiyam's diagram)
-  add({ shot: "layers", dim: 0.9, notes: "This is Saiyam's pipeline diagram, updated to match how the system really works. Each ESP32 node reads its sensors, averages ten readings, builds a small packet with node ID, moisture, battery and a sequence number, sends it over LoRa and sleeps. The Raspberry Pi 4 receives the packet, validates it (right node, new sequence number, fresh), stores and calibrates the readings, runs the safety checks for stale data, low tank and rain, then makes the irrigation decision and sends the relay command. The water-flow sensor reports back so the Pi knows water is moving. Today the decision uses threshold rules; the AI model that learns zone demand from stored readings is in progress and will feed the same decision step." }, () => {
+  // 7. PI PIPELINE 
+  add({ shot: "layers", dim: 0.9, notes: "This is our proposed flow. Each ESP32 node reads its sensors, averages ten readings, builds a small packet with node ID, moisture, battery and a sequence number, sends it over LoRa and sleeps. The Raspberry Pi 4 receives the packet, validates it (right node, new sequence number, fresh), stores and calibrates the readings, runs the safety checks for stale data, low tank and rain, then makes the irrigation decision and sends the relay command. The water-flow sensor reports back so the Pi knows water is moving. Today the decision uses threshold rules; the AI model that learns zone demand from stored readings is in progress and will feed the same decision step." }, () => {
     const group = (t, x, y, w, h, c) => glass(x, y, w, h, "faint") + tx(t, x + 0.15, y + 0.08, w - 0.3, 0.25, "cap", `color:${c};font-size:18px;letter-spacing:.12em;white-space:nowrap;`);
-    let h = head("Processing pipeline · Q3: how we decide when to water", "What happens on the Raspberry Pi");
+    let h = head("Processing pipeline · Q3: how we decide when to water", "Proposed flow");
     h += group("Field sensor subsystem", 0.5, 1.55, 12.3, 0.98, G);
     ["Soil moisture", "Rain", "Temp + humidity", "Light intensity", "Tank water level", "Soil pH / EC (optional)"].forEach((t, i) => { h += box(t, 0.68 + i * 2.02, 1.9, 1.9, 0.5, G); });
     h += group("ESP32 node · read + send", 0.5, 2.75, 3.3, 4.1, G);
@@ -144,12 +144,11 @@ export function buildSlides() {
     h += box("Dashboard / database", 8.5, 5.35, 2.05, 0.5, Vi) + box("Alerts + manual override", 10.6, 5.35, 2.05, 0.5, Vi);
     h += box("AI model: train on stored readings, predict zone demand", 8.5, 6.05, 4.15, 0.55, A, { kind: "dash", size: 22 }) + chip("IN PROGRESS", 11.45, 5.9, 1.2, A, { h: 0.22, size: 17, solid: true });
     arrow(7.92, 5.15, 8.5, 5.6, HEX.V, 2.5, true); arrow(8.5, 6.4, 7.92, 5.82, HEX.A, 2.5, true);
-    h += tx("Based on Saiyam's pipeline diagram, updated: the ESP32 only reads and sends; every decision is made on the Pi.", 0.6, 6.88, 9.5, 0.2, "mut it", "font-size:18px;");
     return h + svg();
   });
 
   // 8. FLOWCHART
-  add({ shot: "layers", dim: 0.92, notes: "One cycle, drawn from Saiyam's flowchart notes. Each ESP32 reads and averages its sensors and sends the readings over LoRa. Everything inside the blue box runs on the Raspberry Pi 4. If the data is stale the zone is skipped and we get an alert. If the tank is low the pump is locked out. If rain is detected irrigation is postponed. Otherwise the Pi picks the driest zone below its target; today this uses threshold rules, and the AI model is in progress. The Pi sends the command to the relay, which starts the pump and opens only that zone's valve. The Pi keeps reading the zone until the target or the maximum runtime is reached, then stops the pump, closes the valve, rechecks and logs, and moves to the next zone." }, () => {
+  add({ shot: "layers", dim: 0.92, notes: "One irrigation cycle. Each ESP32 reads and averages its sensors and sends the readings over LoRa. Everything inside the blue box runs on the Raspberry Pi 4. If the data is stale the zone is skipped and we get an alert. If the tank is low the pump is locked out. If rain is detected irrigation is postponed. Otherwise the Pi picks the driest zone below its target; today this uses threshold rules, and the AI model is in progress. The Pi sends the command to the relay, which starts the pump and opens only that zone's valve. The Pi keeps reading the zone until the target or the maximum runtime is reached, then stops the pump, closes the valve, rechecks and logs, and moves to the next zone." }, () => {
     let h = head("Flow chart · one irrigation cycle", "How one irrigation cycle runs");
     const L = (t, x, y, c) => tx(t, x, y, 0.5, 0.25, "lbl", `color:${c};font-size:21px;font-weight:700;`);
     const sq = "border-radius:3px;";
