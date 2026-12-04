@@ -1,7 +1,7 @@
 // Slide content for the web deck. Positions are in inches on a 13.333 × 7.5 in slide (144 px per inch
 // on the 1920 × 1080 stage), matching pptx/build_pptx.js so both decks share one layout.
 // All text is plain HTML: edit it here, or press E in the browser to edit on screen.
-import { ICONS } from "./icons.js?v=9";
+import { ICONS } from "./icons.js?v=11";
 
 const I = 144;
 let D = 0; // stagger counter for the rise-in animation
@@ -84,21 +84,21 @@ export function buildSlides() {
   // 4. LITERATURE
   add({ shot: "chip", dim: 0.86, notes: "Three recent papers are closest to us: Baseca 2025 (LoRaWAN with an LSTM model), Ayat 2026 (ESP32 nodes over LoRa with ET0 and crop-stress rules) and Taueatsoala 2026 (an on-device model with a Raspberry Pi edge server, tested indoors). These describe other teams' systems, not ours." }, () => {
     const rows = [
-      ["Baseca et al.", "2025", "Sensors", "Edge controller on LoRaWAN with an LSTM predicting soil moisture for deficit irrigation of almonds (35% ETc reduction).", "Needs LoRaWAN infrastructure and crop history; orchard-specific."],
-      ["Ayat et al.", "2026", "IoT (MDPI)", "ESP32 nodes + LoRa; decisions from ET0, soil readings and crop water stress index; tested outdoors in Morocco.", "Index-based rules, not a trained AI model."],
-      ["Taueatsoala et al.", "2026", "arXiv preprint", "TinyML on ESP32 with a Raspberry Pi edge server; gradient boosting reached R² = 0.997; MQTT on a LAN.", "Controlled environment only; no long-range radio."],
-      ["Kasera &amp; Acharjee", "2024", "Internet of Things", "Comprehensive IoT edge-based smart irrigation system for tomato cultivation.", "Single-crop focus."],
-      ["Del-Coco et al.", "2024", "Information", "Survey of machine learning for smart irrigation scheduling: how far the field has come.", "Review; no hardware built."],
-      ["Wei et al.", "2024", "Human-Centric Intell. Syst.", "Review of AI in irrigation; argues for human-centred, explainable AI farmers can trust.", "Review; calls for user-facing design."],
-    ].map((r) => [r[0], `<div style="text-align:center">${r[1]}</div>`, r[3], `<span class="r">${r[4]}</span>`]);
+      ["Baseca et al.", "2025", "LoRaWAN + LSTM model", "LoRaWAN controller with an LSTM model that predicts soil moisture, so almond trees get less water (35% water saved).", "Needs a LoRaWAN network and past crop data; made only for orchards."],
+      ["Ayat et al.", "2026", "ESP32 + LoRa, weather rules", "ESP32 nodes + LoRa; decides from weather data (ET0), soil readings and a plant-stress score; tested outdoors in Morocco.", "Fixed formulas, not a trained AI model."],
+      ["Taueatsoala et al.", "2026", "TinyML + Pi edge server", "TinyML on ESP32 with a Raspberry Pi edge server; its ML model scored R² = 0.997; data over local Wi-Fi (MQTT).", "Tested only in a lab setup; no long-range radio."],
+      ["Kasera &amp; Acharjee", "2024", "IoT edge system", "Complete IoT smart irrigation system for growing tomatoes.", "Single-crop focus."],
+      ["Del-Coco et al.", "2024", "ML survey", "Survey of machine learning for smart irrigation scheduling: how far the field has come.", "Review; no hardware built."],
+      ["Wei et al.", "2024", "Review", "Review of AI in irrigation; says AI should be simple for farmers to understand and trust.", "Review; asks for farmer-friendly design."],
+    ].map((r) => [r[0], `<div style="text-align:center">${r[1]}</div>`, `<b style="color:var(--water)">${r[2]}</b>`, r[3], `<span class="r">${r[4]}</span>`]);
     return head("Literature survey · latest research", "What recent studies have already tried") +
-      table(["Authors", "Year", "What it did", "Limitation for our goal"], rows, 0.6, 1.65, 12.13, [1.85, 0.65, 6.8, 2.83], { rowH: [0.4, 0.74, 0.74, 0.74, 0.58, 0.58, 0.58] }) +
+      table(["Authors", "Year", "Approach", "What it did", "Limitation for our goal"], rows, 0.6, 1.65, 12.13, [1.85, 0.65, 1.95, 4.85, 2.83], { rowH: [0.4, 0.74, 0.74, 0.74, 0.58, 0.58, 0.58] }) +
       tx("Summaries are drawn from each paper's abstract. Full citations on the References slide.", 0.6, 6.62, 10, 0.28, "mut it", "font-size:21px;");
   });
 
   // 5. GAP
-  add({ shot: "chip", dim: 0.86, notes: "A dash means the abstract does not report it, not that the paper definitely lacks it. In our row, the trained AI model is marked in progress: today the Pi decides with threshold rules and safety checks." }, () => {
-    const cols = ["Per-zone sensing", "Long-range LoRa", "Local decision (no cloud)", "Trained AI model", "Safety interlocks + manual override"];
+  add({ shot: "chip", dim: 0.86, notes: "A dash means the abstract does not report it, not that the paper definitely lacks it. In our row, the trained AI model is marked in progress: today the Pi decides with fixed moisture rules and safety checks." }, () => {
+    const cols = ["Per-zone sensing", "Long-range LoRa", "Local decision (no cloud)", "Trained AI model", "Safety checks + manual override"];
     const rws = [["Baseca et al. 2025", [0, 1, 1, 1, 0]], ["Ayat et al. 2026", [0, 1, 1, 0, 0]], ["Taueatsoala et al. 2026", [0, 0, 1, 1, 0]], ["Our design", [1, 1, 1, 2, 1]]];
     const x0 = 0.6, lw = 3.1, cw = 1.8, y0 = 1.6;
     const yes = `<span style="color:var(--green)">${ICONS.FaCircleCheck}</span>`, no = `<span style="color:#4b6078">${ICONS.FaMinus}</span>`, plan = `<span style="color:var(--amber)">${ICONS.FaHourglassHalf}</span>`;
@@ -115,17 +115,17 @@ export function buildSlides() {
   });
 
   // 6. ARCHITECTURE
-  const lab = [["l0", "FIELD", "4 × ESP32 + soil sensor: read and send", HEX.G, 1.455], ["l1", "LINK", "LoRa SX1278, 433 MHz readings", HEX.W, 4.13], ["l2", "GATEWAY", "Raspberry Pi 4: checks, decides, dashboard", HEX.P, 6.8], ["l3", "ACTUATION", "Relay → 4 solenoid valves + 1 pump", HEX.A, 9.45]];
+  const lab = [["l0", "FIELD", "4 × ESP32 + soil sensor: read and send", HEX.G, 1.455], ["l1", "LINK", "LoRa SX1278, 433 MHz readings", HEX.W, 4.13], ["l2", "GATEWAY", "Raspberry Pi 4: checks, decides, dashboard", HEX.P, 6.8], ["l3", "VALVES & PUMP", "Relay → 4 solenoid valves + 1 pump", HEX.A, 9.45]];
   add({ shot: "layers", kicker: "System architecture", leaders: lab.map(([k, , , c, x]) => ({ key: k, from: [(x + 1.275) * I, 2.4 * I], dy: -50, color: c })),
     notes: "Left to right: the field nodes only read and send, LoRa carries the readings, the Raspberry Pi 4 makes every irrigation decision, then the relays drive the valves and the pump." }, () => {
-    const desc = [["Sense", "Each node reads its zone's sensors and averages the readings."], ["Send", "The readings travel by LoRa to the Pi every cycle."], ["Decide", "The Pi validates the readings, runs the safety checks and picks the zone."], ["Water", "One valve opens at a time so the single pump keeps pressure."]];
+    const desc = [["Sense", "Each node reads its zone's sensors and averages the readings."], ["Send", "The readings travel by LoRa to the Pi every cycle."], ["Decide", "The Pi checks the readings, runs the safety checks and picks the zone."], ["Water", "One valve opens at a time so the single pump keeps pressure."]];
     return head("System architecture", "How readings travel from soil to valve") +
       lab.map(([, a, b, c, x]) => glass(x, 1.55, 2.55, 0.85, "dark") + tx(`<div class="cap" style="color:${c};font-size:21px">${a}</div><div class="h" style="font-weight:500;font-size:24px;line-height:1.25">${b}</div>`, x + 0.15, 1.63, 2.3, 0.72, "")).join("") +
       desc.map((d, i) => { const x = 0.6 + i * 3.08; return glass(x, 5.65, 2.95, 1.2) + tx(`<div class="h" style="font-size:28px">${d[0]}</div>${d[1]}`, x + 0.2, 5.77, 2.6, 1.0, "t", "font-size:25px;"); }).join("");
   });
 
   // 7. PI PIPELINE 
-  add({ shot: "layers", dim: 0.9, notes: "This is our proposed flow. Each ESP32 node reads its sensors, averages ten readings, builds a small packet with node ID, moisture, battery and a sequence number, sends it over LoRa and sleeps. The Raspberry Pi 4 receives the packet, validates it (right node, new sequence number, fresh), stores and calibrates the readings, runs the safety checks for stale data, low tank and rain, then makes the irrigation decision and sends the relay command. The water-flow sensor reports back so the Pi knows water is moving. Today the decision uses threshold rules; the AI model that learns zone demand from stored readings is in progress and will feed the same decision step." }, () => {
+  add({ shot: "layers", dim: 0.9, notes: "This is our proposed flow. Each ESP32 node reads its sensors, averages ten readings, builds a small packet with node ID, moisture, battery and a sequence number, sends it over LoRa and sleeps. The Raspberry Pi 4 receives the packet, checks it (right node, new sequence number, not too old), stores the readings and converts them to moisture %, runs the safety checks for stale data, low tank and rain, then makes the irrigation decision and sends the relay command. The water-flow sensor reports back so the Pi knows water is moving. Today the decision uses fixed moisture rules; the AI model that learns zone demand from stored readings is in progress and will feed the same decision step." }, () => {
     const group = (t, x, y, w, h, c) => glass(x, y, w, h, "faint") + tx(t, x + 0.15, y + 0.08, w - 0.3, 0.25, "cap", `color:${c};font-size:18px;letter-spacing:.12em;white-space:nowrap;`);
     let h = head("Processing pipeline · Q3: how we decide when to water", "Proposed flow");
     h += group("Field sensor subsystem", 0.5, 1.55, 12.3, 0.98, G);
@@ -135,8 +135,8 @@ export function buildSlides() {
     arrow(2.15, 2.53, 2.15, 2.78, HEX.G, 3);
     arrow(3.62, 5.57, 4.48, 3.35, HEX.W, 3, true); h += tx("LoRa", 3.85, 3.0, 0.45, 0.25, "h it", "color:var(--water);font-size:20px;");
     h += group("Raspberry Pi 4 · decides", 4.3, 2.75, 3.8, 4.1, P);
-    ["Receive LoRa packet", "Validate: ID, sequence, freshness", "Store + calibrate readings", "Safety checks: stale, tank, rain", "Irrigation decision (rules now, AI planned)", "Send relay command"].forEach((t, i) => { h += box(t, 4.48, 3.12 + i * 0.6, 3.44, 0.46, i === 4 ? G : P); if (i < 5) arrow(6.2, 3.58 + i * 0.6, 6.2, 3.72 + i * 0.6, HEX.M, 2); });
-    h += group("Autonomous irrigation", 8.35, 2.75, 4.45, 2.0, A);
+    ["Receive LoRa packet", "Check: node ID, order, age", "Store + convert to moisture %", "Safety checks: stale, tank, rain", "Irrigation decision (rules now, AI planned)", "Send relay command"].forEach((t, i) => { h += box(t, 4.48, 3.12 + i * 0.6, 3.44, 0.46, i === 4 ? G : P); if (i < 5) arrow(6.2, 3.58 + i * 0.6, 6.2, 3.72 + i * 0.6, HEX.M, 2); });
+    h += group("Automatic watering", 8.35, 2.75, 4.45, 2.0, A);
     h += box("Relay / MOSFET driver", 8.5, 3.15, 1.4, 0.55, A) + box("Solenoid valve", 10.1, 3.15, 1.15, 0.55, A) + box("Water pump", 11.45, 3.15, 1.2, 0.55, A) + box("Water-flow sensor", 11.0, 4.0, 1.65, 0.55, A);
     arrow(9.9, 3.42, 10.1, 3.42, HEX.A, 2); arrow(11.25, 3.42, 11.45, 3.42, HEX.A, 2); arrow(12.05, 3.7, 12.05, 4.0, HEX.A, 2); arrow(7.92, 6.35, 8.6, 3.7, HEX.A, 3);
     arrow(11.0, 4.28, 7.92, 4.55, HEX.W, 2.5, true); h += tx("flow feedback", 9.2, 4.1, 1.5, 0.25, "it", "color:var(--water);font-size:19px;");
@@ -148,7 +148,7 @@ export function buildSlides() {
   });
 
   // 8. FLOWCHART
-  add({ shot: "layers", dim: 0.92, notes: "One irrigation cycle. Each ESP32 reads and averages its sensors and sends the readings over LoRa. Everything inside the blue box runs on the Raspberry Pi 4. If the data is stale the zone is skipped and we get an alert. If the tank is low the pump is locked out. If rain is detected irrigation is postponed. Otherwise the Pi picks the driest zone below its target; today this uses threshold rules, and the AI model is in progress. The Pi sends the command to the relay, which starts the pump and opens only that zone's valve. The Pi keeps reading the zone until the target or the maximum runtime is reached, then stops the pump, closes the valve, rechecks and logs, and moves to the next zone." }, () => {
+  add({ shot: "layers", dim: 0.92, notes: "One irrigation cycle. Each ESP32 reads and averages its sensors and sends the readings over LoRa. Everything inside the blue box runs on the Raspberry Pi 4. If the data is stale the zone is skipped and we get an alert. If the tank is low the pump is locked out. If rain is detected irrigation is postponed. Otherwise the Pi picks the driest zone below its target; today this uses fixed moisture rules, and the AI model is in progress. The Pi sends the command to the relay, which starts the pump and opens only that zone's valve. The Pi keeps reading the zone until the target or the maximum runtime is reached, then stops the pump, closes the valve, rechecks and logs, and moves to the next zone." }, () => {
     let h = head("Flow chart · one irrigation cycle", "How one irrigation cycle runs");
     const L = (t, x, y, c) => tx(t, x, y, 0.5, 0.25, "lbl", `color:${c};font-size:21px;font-weight:700;`);
     const sq = "border-radius:3px;";
@@ -168,7 +168,7 @@ export function buildSlides() {
     arrow(11.85, 2.9, 11.85, 3.3, HEX.W); h += L("yes", 11.92, 2.95, Wt);
     line(12.65, 2.35, 12.75, 2.35, HEX.M, 2.5); line(12.75, 2.35, 12.75, 4.65, HEX.M, 2.5); arrow(12.75, 4.65, 12.5, 4.65, HEX.M, 2.5); h += L("no", 12.45, 2.0, G);
     h += box("Irrigation decision: pick the driest zone below its target", 8.8, 4.25, 3.7, 0.8, G, { size: 24 });
-    h += tx("threshold rules now · AI model in progress", 8.8, 5.1, 3.7, 0.3, "a it", "font-size:21px;text-align:center;");
+    h += tx("fixed rules now · AI model in progress", 8.8, 5.1, 3.7, 0.3, "a it", "font-size:21px;text-align:center;");
     arrow(8.8, 4.5, 3.9, 4.5, HEX.A, 3.5); h += tx("command to relay", 5.5, 4.2, 2.0, 0.26, "a it", "font-size:21px;");
     h += box("Relay → pump on + selected zone valve open", 0.6, 4.25, 3.3, 0.8, A, { size: 24 });
     h += box("Pi: target reached or max runtime?", 0.95, 5.25, 2.6, 0.95, A, { kind: "dec", size: 21 });
@@ -199,11 +199,11 @@ export function buildSlides() {
     return head("ESP32 vs Raspberry Pi comparison", "What the ESP32 does and what the Pi does") +
     chip("ESP32", 7.2, 4.45, 1.3, G, { size: 22, solid: true }) + chip("Raspberry Pi 4", 10.35, 4.45, 1.9, P, { size: 22, solid: true }) +
     table(["", "ESP32", "Raspberry Pi 4"], [["Type", "Microcontroller (SoC)", "Single-board computer"], ["CPU", "Dual-core Xtensa LX6, 240 MHz", "Quad-core Cortex-A72, 1.5–1.8 GHz"], ["Memory", "520 KB SRAM, 4 MB flash", "2–8 GB RAM, microSD"], ["Software", "Arduino / FreeRTOS", "Linux, Python, MQTT, decision logic"], ["Sleep", "Deep sleep ~10 µA", "No true sleep"], ["Our role", '<b class="g">Read sensors, send readings over LoRa (no decisions)</b>', '<b style="color:var(--pi)">Check safety, decide irrigation, send pump/valve commands, dashboard; AI model in progress</b>']], 0.6, 1.6, 5.5, [1.05, 2.15, 2.3], { rowH: [0.4, 0.5, 0.5, 0.5, 0.5, 0.42, 0.95] }) +
-    tx("ESP32 duty cycle", 0.6, 5.6, 4, 0.25, "cap g") + chips +
+    tx("ESP32 sleep–wake cycle", 0.6, 5.6, 4, 0.25, "cap g") + chips +
     glass(6.35, 4.9, 3.18, 1.98) + glass(9.67, 4.9, 3.18, 1.98) +
     tx("Typical active power (W)", 6.35, 5.02, 3.18, 0.3, "", "text-align:center;font-size:23px;") + hbars([["Raspberry Pi 4", 4.0, HEX.P], ["ESP32", 0.5, HEX.G]], 6.45, 5.45, 2.45, { lw: 150, max: 5.2, fmt: (v) => v.toFixed(1) }) +
     tx("Approx. board price (₹)", 9.67, 5.02, 3.18, 0.3, "", "text-align:center;font-size:23px;") + hbars([["Raspberry Pi 4", 5500, HEX.P], ["ESP32", 450, HEX.G]], 9.77, 5.45, 2.3, { lw: 150, max: 7500, fmt: (v) => "₹" + v.toLocaleString("en-IN") }) +
-    tx("Power and price are typical approximate figures; actual values depend on load, model and seller.", 0.6, 6.45, 5.5, 0.45, "mut it", "font-size:21px;") + svg();
+    tx("Power and price are rough typical figures; actual values depend on load, model and seller.", 0.6, 6.45, 5.5, 0.45, "mut it", "font-size:21px;") + svg();
   });
 
   // 11. NODE EXPLODED (live)
@@ -219,7 +219,7 @@ export function buildSlides() {
 
   // 12. APPROACHES COMPARED
   add({ shot: "chip", scrim: "right", notes: "Three ways to irrigate. Manual depends on someone walking the field. A fixed timer waters on schedule whatever the soil says. Our system decides on the Raspberry Pi from each zone's readings, with tank, rain and stale-data checks, and works without internet. Learning soil and crop patterns is planned: the AI model is in progress, so we do not claim it yet. What we have verified is zone-wise valve control and pump response on the wired bench demo. Manual override stays available." }, () => {
-    const cols = [["Manual", Mu], ["Fixed timer / threshold", Wt], ["Our system (Pi decides)", G]];
+    const cols = [["Manual", Mu], ["Fixed timer or level", Wt], ["Our system (Pi decides)", G]];
     const crit = ["Response to a dry zone", "Uses rain and tank status", "Learns soil and crop patterns", "Works without internet", "Labour needed"];
     const vals = [["Hours to days", "Next timer slot", "Next node cycle (~10 min)"], ["Farmer's judgement", "Usually no", "Yes, as safety checks"], ["No", "No", "Planned: AI model in progress"], ["Yes", "Yes", "Yes, runs on the local Pi"], ["High", "Low", "Low"]];
     const x0 = 5.35, lw = 2.25, cw = 1.7;
@@ -234,7 +234,7 @@ export function buildSlides() {
 
   // 13. AI MODEL
   add({ shot: "pipeline", view: { crop: [0.1, 0.14, 0.8, 0.6], rect: [2.4, 1.35, 8.5, 3.4] }, notes: "The model is trained on the Raspberry Pi from historical sensor data, quantised to int8 and deployed as TensorFlow Lite Micro. The ESP32 runs it every cycle. Safety rules always have the final say. We will report accuracy only after training and testing on our own prototype data." }, () => {
-    const steps = [["FaDatabase", "Inputs", "Soil moisture, temp, humidity, light, rain, optional pH/EC"], ["FaSliders", "Preprocess", "Filter, calibrate, extract and normalise features"], ["FaBrain", "Model", "Small network trained on the Pi, quantised to int8"], ["FaListCheck", "Output", "Per zone: irrigate or not, with a confidence score"], ["FaShieldHalved", "Safety layer", "Rules veto: tank low, stale data, max runtime, rain"]];
+    const steps = [["FaDatabase", "Inputs", "Soil moisture, temp, humidity, light, rain, optional pH/EC"], ["FaSliders", "Preprocess", "Clean the readings and turn them into model inputs"], ["FaBrain", "Model", "Small network trained on the Pi, quantised to int8"], ["FaListCheck", "Output", "Per zone: irrigate or not, with a confidence score"], ["FaShieldHalved", "Safety layer", "Rules veto: tank low, stale data, max runtime, rain"]];
     return head("AI model · decision-making", "TinyML on each ESP32 predicts zone need") +
       chip("Raspberry Pi 4 · train", 2.9, 4.4, 2.4, P, { size: 22, solid: true }) + chip("deploy TFLite Micro", 5.55, 1.62, 2.2, G, { size: 22, solid: true }) + chip("ESP32 · infer", 8.6, 4.4, 1.8, G, { size: 22, solid: true }) +
       steps.map((s, i) => { const x = 0.6 + i * 2.45; return glass(x, 4.95, 2.32, 1.42) + dot(s[0], x + 0.15, 5.07, 0.5, i === 2 ? G : Wt) + tx(s[1], x + 0.75, 5.1, 1.5, 0.4, "h", "font-size:28px;display:flex;align-items:center;") + tx(s[2], x + 0.15, 5.62, 2.05, 0.72, "s", "font-size:23px;"); }).join("") +
@@ -249,7 +249,7 @@ export function buildSlides() {
     const z = [["Zone 1", 18, 30], ["Zone 2", 24, 32], ["Zone 3", 34, 30], ["Zone 4", 21, 28]];
     return head("Irrigation mechanism", "How one pump waters four zones, driest first") +
       rules.map((r, i) => { const x = 0.6 + (i % 2) * 3.65, y = 4.95 + Math.floor(i / 2) * 0.98; return glass(x, y, 3.5, 0.86) + `<div class="abs rise" style="${st(x + 0.15, y + 0.22, 0.4, 0.4)}color:var(--water);${rise()}">${ICONS[r[0]].replace("<svg", '<svg width="100%" height="100%" fill="currentColor"')}</div>` + tx(`<div class="h">${r[1]}</div><div style="font-size:22px">${r[2]}</div>`, x + 0.68, y + 0.08, 2.72, 0.72, "t", "line-height:1.2;"); }).join("") +
-      glass(8.1, 1.55, 4.65, 5.3) + tx("Moisture vs target (illustrative)", 8.1, 1.75, 4.65, 0.3, "", "text-align:center;font-size:24px;") +
+      glass(8.1, 1.55, 4.65, 5.3) + tx("Moisture vs target (example)", 8.1, 1.75, 4.65, 0.3, "", "text-align:center;font-size:24px;") +
       `<div class="cols rise" style="${st(8.1, 2.3, 4.65, 2.6)}justify-content:center;gap:34px;${rise()}">` + z.map(([n, m, t]) => `<div class="grp"><div class="c" style="width:42px;height:${m * 9}px;background:var(--amber)"><b>${m}</b></div><div class="c" style="width:42px;height:${t * 9}px;background:#4b6078"><b>${t}</b></div><i>${n}</i></div>`).join("") + "</div>" +
       tx(`<span style="color:var(--amber)">■</span> Measured moisture % &nbsp;&nbsp; <span style="color:#4b6078">■</span> Target %`, 8.1, 5.28, 4.65, 0.3, "mut", "text-align:center;font-size:21px;") +
       tx(`<b class="h">Order, driest first:</b> <b class="a">Z1 → Z4 → Z2</b> &nbsp; (Z3 is wet)`, 8.35, 5.75, 4.3, 0.35, "t", "font-size:28px;") +
@@ -269,7 +269,7 @@ export function buildSlides() {
 
   // 16. SECURITY
   add({ shot: "shield", scrim: "right", notes: "Each threat is paired with one defence. Missing or suspicious data never opens a valve." }, () => {
-    const items = [["FaUserSecret", "Fake sensor packets", "AES-128 encrypted payload + node ID check"], ["FaRepeat", "Replayed old packets", "Sequence counter and timestamp; old packets dropped"], ["FaKey", "Unauthorised MQTT access", "Broker login, LAN-only, TLS where possible"], ["FaMicrochip", "Tampered firmware", "ESP32 secure boot and flash encryption"], ["FaSignal", "Jamming or lost link", "Freshness timeout; no data means no watering"], ["FaUserLock", "Dashboard misuse", "Login required; manual commands are logged"]];
+    const items = [["FaUserSecret", "Fake sensor packets", "AES-128 encrypted payload + node ID check"], ["FaRepeat", "Replayed old packets", "Sequence counter and timestamp; old packets dropped"], ["FaKey", "Unauthorised MQTT access", "Broker login, LAN-only, TLS where possible"], ["FaMicrochip", "Tampered firmware", "ESP32 secure boot and flash encryption"], ["FaSignal", "Jamming or lost link", "Old data is ignored; no data means no watering"], ["FaUserLock", "Dashboard misuse", "Login required; manual commands are logged"]];
     return head("Security", "Layered security protects every link") +
       items.map((it, i) => { const x = 5.6 + (i % 2) * 3.63, y = 1.6 + Math.floor(i / 2) * 1.54; return glass(x, y, 3.5, 1.42, "dark") + dot(it[0], x + 0.18, y + 0.2, 0.56, i % 2 ? Wt : G) + tx(it[1], x + 0.9, y + 0.18, 2.55, 0.32, "h", "font-size:26px;white-space:nowrap;") + tx(`<b class="g">Defence:</b> ${it[2]}`, x + 0.9, y + 0.55, 2.5, 0.8, "s", "font-size:24px;"); }).join("") +
       glass(5.6, 6.3, 7.13, 0.58, "dark") + tx(`<b class="g">Fail-safe default:</b> <span class="h" style="font-weight:400">if anything is uncertain, the pump stays off and every valve stays closed.</span>`, 5.8, 6.3, 6.85, 0.58, "t", "display:flex;align-items:center;font-size:24px;");

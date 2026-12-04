@@ -1,7 +1,7 @@
 // Renderer, studio lighting and shot builder shared by the web deck and the 4K render harness.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import * as M from "./models.js?v=9";
+import * as M from "./models.js?v=11";
 
 export function makeRenderer(canvas, { alpha = false, w = 1920, h = 1080, dpr = 1 } = {}) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha, preserveDrawingBuffer: true, powerPreference: "high-performance" });
