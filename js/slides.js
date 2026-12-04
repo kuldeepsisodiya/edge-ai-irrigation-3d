@@ -1,7 +1,7 @@
 // Slide content for the web deck. Positions are in inches on a 13.333 × 7.5 in slide (144 px per inch
 // on the 1920 × 1080 stage), matching pptx/build_pptx.js so both decks share one layout.
 // All text is plain HTML: edit it here, or press E in the browser to edit on screen.
-import { ICONS } from "./icons.js?v=8";
+import { ICONS } from "./icons.js?v=9";
 
 const I = 144;
 let D = 0; // stagger counter for the rise-in animation
@@ -92,7 +92,7 @@ export function buildSlides() {
       ["Wei et al.", "2024", "Human-Centric Intell. Syst.", "Review of AI in irrigation; argues for human-centred, explainable AI farmers can trust.", "Review; calls for user-facing design."],
     ].map((r) => [r[0], `<div style="text-align:center">${r[1]}</div>`, r[3], `<span class="r">${r[4]}</span>`]);
     return head("Literature survey · latest research", "What recent studies have already tried") +
-      table(["Study", "Year", "What it did", "Limitation for our goal"], rows, 0.6, 1.65, 12.13, [1.85, 0.65, 6.8, 2.83], { rowH: [0.4, 0.74, 0.74, 0.74, 0.58, 0.58, 0.58] }) +
+      table(["Authors", "Year", "What it did", "Limitation for our goal"], rows, 0.6, 1.65, 12.13, [1.85, 0.65, 6.8, 2.83], { rowH: [0.4, 0.74, 0.74, 0.74, 0.58, 0.58, 0.58] }) +
       tx("Summaries are drawn from each paper's abstract. Full citations on the References slide.", 0.6, 6.62, 10, 0.28, "mut it", "font-size:21px;");
   });
 
