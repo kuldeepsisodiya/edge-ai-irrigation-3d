@@ -1,7 +1,7 @@
 // Slide content for the web deck. Positions are in inches on a 13.333 × 7.5 in slide (144 px per inch
 // on the 1920 × 1080 stage), matching pptx/build_pptx.js so both decks share one layout.
 // All text is plain HTML: edit it here, or press E in the browser to edit on screen.
-import { ICONS } from "./icons.js?v=12";
+import { ICONS } from "./icons.js?v=13";
 
 const I = 144;
 let D = 0; // stagger counter for the rise-in animation
@@ -41,7 +41,7 @@ export function buildSlides() {
   const S = [];
   // Original slides 8 (flowchart), 11 (node enclosure), 13 (AI model), 15 (LoRa), 16 (Security), 17 (Virtualization) removed on request.
   // Their content stays below; drop a number from DROP to bring a slide back.
-  const DROP = new Set([8, 11, 12, 13, 15, 16, 17]);
+  const DROP = new Set([9, 11, 12, 13, 15, 16, 17]);
   let NUM = 0;
   const add = (o, fn) => { NUM++; if (DROP.has(NUM)) return; D = 0; ARW = []; o.html = fn(); S.push(o); };
 
@@ -115,6 +115,15 @@ export function buildSlides() {
   });
 
   // 6. ARCHITECTURE
+  // 9. COMPONENTS
+  add({ shot: "compare", dim: 0.86, notes: "Every part is off-the-shelf. LoRa count is four nodes plus one at the gateway. All images are 3D renders made for this deck." }, () => {
+    const parts = [["o_pi", "Raspberry Pi 4", "1"], ["o_esp32", "ESP32 DevKit", "4"], ["o_lora", "LoRa SX1278 433 MHz", "4 + 1"], ["o_relay", "Relay / MOSFET driver", "1 set"], ["o_probe", "Capacitive soil sensor", "4"], ["o_dht", "DHT11 temp + humidity", "1"], ["o_rain", "Rain sensor", "1"], ["o_level", "Water-level sensor", "1"], ["o_valve", "Solenoid valve", "4"], ["o_pump", "12 V DC pump", "1"], ["o_flow", "Water-flow sensor", "1"], ["o_battery", "Li-ion cells + 12 V supply", "as needed"]];
+    const tw = 1.92, th = 2.42;
+    return head("Components used", "The parts we used") +
+      parts.map((p, i) => { const x = 0.6 + (i % 6) * (tw + 0.122), y = 1.6 + Math.floor(i / 6) * (th + 0.15); return glass(x, y, tw, th) + img(`assets/${p[0]}.webp`, x + 0.24, y + 0.06, 1.44, 1.44, p[1]) + tx(p[1], x + 0.1, y + 1.48, tw - 0.2, 0.48, "h", "font-size:24px;text-align:center;display:flex;align-items:center;justify-content:center;line-height:1.15;") + chip("× " + p[2], x + tw / 2 - 0.55, y + 2.04, 1.1, G, { h: 0.28, size: 21 }); }).join("") +
+      tx("Also: light-intensity sensor, optional soil pH / EC probe, voltage regulators, breadboard and jumper wires.", 0.6, 6.68, 12, 0.28, "mut it", "font-size:22px;");
+  });
+
   const lab = [["l0", "FIELD", "4 × ESP32 + soil sensor: read and send", HEX.G, 1.455], ["l1", "LINK", "LoRa SX1278, 433 MHz readings", HEX.W, 4.13], ["l2", "GATEWAY", "Raspberry Pi 4: checks, decides, dashboard", HEX.P, 6.8], ["l3", "VALVES & PUMP", "Relay → 4 solenoid valves + 1 pump", HEX.A, 9.45]];
   add({ shot: "layers", kicker: "System architecture", leaders: lab.map(([k, , , c, x]) => ({ key: k, from: [(x + 1.275) * I, 2.4 * I], dy: -50, color: c })),
     notes: "Left to right: the field nodes only read and send, LoRa carries the readings, the Raspberry Pi 4 makes every irrigation decision, then the relays drive the valves and the pump." }, () => {
@@ -180,15 +189,6 @@ export function buildSlides() {
     h += tx("then the next zone, then the next cycle", 4.05, 6.55, 3.2, 0.28, "it", "color:var(--water);font-size:21px;");
     h += glass(7.3, 5.85, 5.55, 0.88, "dark") + tx(`<div class="cap g" style="font-size:20px">Fail-safe</div><div class="h" style="font-weight:400;font-size:24px;line-height:1.3">If any check fails, the pump stays off and every valve stays closed. Manual override is available from the dashboard.</div>`, 7.5, 5.92, 5.2, 0.76, "");
     return h + svg();
-  });
-
-  // 9. COMPONENTS
-  add({ shot: "compare", dim: 0.86, notes: "Every part is off-the-shelf. LoRa count is four nodes plus one at the gateway. All images are 3D renders made for this deck." }, () => {
-    const parts = [["o_pi", "Raspberry Pi 4", "1"], ["o_esp32", "ESP32 DevKit", "4"], ["o_lora", "LoRa SX1278 433 MHz", "4 + 1"], ["o_relay", "Relay / MOSFET driver", "1 set"], ["o_probe", "Capacitive soil sensor", "4"], ["o_dht", "DHT11 temp + humidity", "1"], ["o_rain", "Rain sensor", "1"], ["o_level", "Water-level sensor", "1"], ["o_valve", "Solenoid valve", "4"], ["o_pump", "12 V DC pump", "1"], ["o_flow", "Water-flow sensor", "1"], ["o_battery", "Li-ion cells + 12 V supply", "as needed"]];
-    const tw = 1.92, th = 2.42;
-    return head("Components used", "The parts we used") +
-      parts.map((p, i) => { const x = 0.6 + (i % 6) * (tw + 0.122), y = 1.6 + Math.floor(i / 6) * (th + 0.15); return glass(x, y, tw, th) + img(`assets/${p[0]}.webp`, x + 0.24, y + 0.06, 1.44, 1.44, p[1]) + tx(p[1], x + 0.1, y + 1.48, tw - 0.2, 0.48, "h", "font-size:24px;text-align:center;display:flex;align-items:center;justify-content:center;line-height:1.15;") + chip("× " + p[2], x + tw / 2 - 0.55, y + 2.04, 1.1, G, { h: 0.28, size: 21 }); }).join("") +
-      tx("Also: light-intensity sensor, optional soil pH / EC probe, voltage regulators, breadboard and jumper wires.", 0.6, 6.68, 12, 0.28, "mut it", "font-size:22px;");
   });
 
   // 10. ESP32 vs PI
