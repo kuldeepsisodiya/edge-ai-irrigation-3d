@@ -1,7 +1,7 @@
 // Slide content for the web deck. Positions are in inches on a 13.333 × 7.5 in slide (144 px per inch
 // on the 1920 × 1080 stage), matching pptx/build_pptx.js so both decks share one layout.
 // All text is plain HTML: edit it here, or press E in the browser to edit on screen.
-import { ICONS } from "./icons.js?v=11";
+import { ICONS } from "./icons.js?v=12";
 
 const I = 144;
 let D = 0; // stagger counter for the rise-in animation
@@ -41,7 +41,7 @@ export function buildSlides() {
   const S = [];
   // Original slides 8 (flowchart), 11 (node enclosure), 13 (AI model), 15 (LoRa), 16 (Security), 17 (Virtualization) removed on request.
   // Their content stays below; drop a number from DROP to bring a slide back.
-  const DROP = new Set([8, 11, 13, 15, 16, 17]);
+  const DROP = new Set([8, 11, 12, 13, 15, 16, 17]);
   let NUM = 0;
   const add = (o, fn) => { NUM++; if (DROP.has(NUM)) return; D = 0; ARW = []; o.html = fn(); S.push(o); };
 
