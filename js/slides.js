@@ -1,7 +1,7 @@
 // Slide content for the web deck. Positions are in inches on a 13.333 × 7.5 in slide (144 px per inch
 // on the 1920 × 1080 stage), matching pptx/build_pptx.js so both decks share one layout.
 // All text is plain HTML: edit it here, or press E in the browser to edit on screen.
-import { ICONS } from "./icons.js?v=13";
+import { ICONS } from "./icons.js?v=14";
 
 const I = 144;
 let D = 0; // stagger counter for the rise-in animation
@@ -91,7 +91,7 @@ export function buildSlides() {
       ["Del-Coco et al.", "2024", "ML survey", "Survey of machine learning for smart irrigation scheduling: how far the field has come.", "Review; no hardware built."],
       ["Wei et al.", "2024", "Review", "Review of AI in irrigation; says AI should be simple for farmers to understand and trust.", "Review; asks for farmer-friendly design."],
     ].map((r) => [r[0], `<div style="text-align:center">${r[1]}</div>`, `<b style="color:var(--water)">${r[2]}</b>`, r[3], `<span class="r">${r[4]}</span>`]);
-    return head("Literature survey · latest research", "What recent studies have already tried") +
+    return head("Literature survey · latest research", "") +
       table(["Authors", "Year", "Approach", "What it did", "Limitation for our goal"], rows, 0.6, 1.65, 12.13, [1.85, 0.65, 1.95, 4.85, 2.83], { rowH: [0.4, 0.74, 0.74, 0.74, 0.58, 0.58, 0.58] }) +
       tx("Summaries are drawn from each paper's abstract. Full citations on the References slide.", 0.6, 6.62, 10, 0.28, "mut it", "font-size:21px;");
   });
