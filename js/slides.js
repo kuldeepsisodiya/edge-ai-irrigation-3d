@@ -1,7 +1,7 @@
 // Slide content for the web deck. Positions are in inches on a 13.333 × 7.5 in slide (144 px per inch
 // on the 1920 × 1080 stage), matching pptx/build_pptx.js so both decks share one layout.
 // All text is plain HTML: edit it here, or press E in the browser to edit on screen.
-import { ICONS } from "./icons.js?v=14";
+import { ICONS } from "./icons.js?v=15";
 
 const I = 144;
 let D = 0; // stagger counter for the rise-in animation
@@ -128,7 +128,7 @@ export function buildSlides() {
   add({ shot: "layers", kicker: "System architecture", leaders: lab.map(([k, , , c, x]) => ({ key: k, from: [(x + 1.275) * I, 2.4 * I], dy: -50, color: c })),
     notes: "Left to right: the field nodes only read and send, LoRa carries the readings, the Raspberry Pi 4 makes every irrigation decision, then the relays drive the valves and the pump." }, () => {
     const desc = [["Sense", "Each node reads its zone's sensors and averages the readings."], ["Send", "The readings travel by LoRa to the Pi every cycle."], ["Decide", "The Pi checks the readings, runs the safety checks and picks the zone."], ["Water", "One valve opens at a time so the single pump keeps pressure."]];
-    return head("System architecture", "How readings travel from soil to valve") +
+    return head("System architecture", "Operational flow") +
       lab.map(([, a, b, c, x]) => glass(x, 1.55, 2.55, 0.85, "dark") + tx(`<div class="cap" style="color:${c};font-size:21px">${a}</div><div class="h" style="font-weight:500;font-size:24px;line-height:1.25">${b}</div>`, x + 0.15, 1.63, 2.3, 0.72, "")).join("") +
       desc.map((d, i) => { const x = 0.6 + i * 3.08; return glass(x, 5.65, 2.95, 1.2) + tx(`<div class="h" style="font-size:28px">${d[0]}</div>${d[1]}`, x + 0.2, 5.77, 2.6, 1.0, "t", "font-size:25px;"); }).join("");
   });
