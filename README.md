@@ -68,5 +68,4 @@ DELIVERY
 ```
 
 **Tips:**
-- Ask for changes one slide at a time, for example "in slide 7 give heading as Proposed flow". It's faster and safer than asking for everything at once.
 - After each change, ask it to rebuild both formats and push the site, so the PPTX and web versions stay the same.
